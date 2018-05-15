@@ -1,5 +1,13 @@
-## Options
-For each algorithm there are a variety of options that you can set in the cMoflon.properties file of your project. This file provides information on all of those and gives some examples
+## Memory Management
+'pm.maxmatches = <Number>'
+As most of the nodes in Contiki are quite restrictive in terms of the amount of memory that can be used this option restricts the amount of matches that can be generated for each pattern. Reduce this if you are running out of memory. Keep in mind that this will decrease your search space.
+
+## Declaring the Topology Control Algorithms
+'tc.algorithms = <Algorithm Name 1>,<Algorithm Name 2>,...,<Algorithm Name N>'
+Specify the names of your topology control algorithms here as comma seperated values. Use the same casing as in your metamodel
+
+## Algorithm Specific Options
+For each algorithm there are a variety of options that you can set in the cMoflon.properties file of your project. This file provides information on all of those and gives some examples.
 ### Syntax
 `tc.<Name of the algorithm>.<option> = [CSV]`
 
@@ -33,3 +41,10 @@ If you want the framework to keep unidirectional edges you should deactivate thi
 If you want to obtain information regarding the node degree and runtime for your algorithm you should activate this option
 (e.g. `tc.LmstAlgorithm.useEvaluationStatements= true` )
 
+## Reducing the code size
+'codegen.reduceCodeSize = <bool>'
+By default cMoflon splits the generated code into the files that are generated for each algorithm. It is also possible to generate all code into each file which can lead to unneccessary code in your file. However it might occur that the reduction removes some code that is needed and in those cases you can deactivate the reduction.
+
+## Mapping preimplemented c-structs to metamodel classes
+'mappingOf.<Metamodel Class> = <c-Struct>'
+In the case that you already have a c-struct available to represent a class from your metamodel you can indicate that here
