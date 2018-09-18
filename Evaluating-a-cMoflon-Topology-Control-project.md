@@ -1,1 +1,0 @@
-To evaluate your topology algorithms that you have implemented with cMoflon you can use a few tools that can be found in the ToCoCo Repository
