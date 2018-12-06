@@ -41,10 +41,6 @@ If you want the framework to keep unidirectional edges you should deactivate thi
 If you want to obtain information regarding the node degree and runtime for your algorithm you should activate this option
 (e.g. `tc.LmstAlgorithm.useEvaluationStatements= true` )
 
-## Reducing the code size
-`codegen.reduceCodeSize = <bool>`
-By default cMoflon splits the generated code into the files that are generated for each algorithm. It is also possible to generate all code into each file which can lead to unneccessary code in your file. However it might occur that the reduction removes some code that is needed and in those cases you can deactivate the reduction.
-
 ## Mapping preimplemented c-structs to metamodel classes
 `mappingOf.<Metamodel Class> = <c-Struct>`
 In the case that you already have a c-struct available to represent a class from your metamodel you can indicate that here
